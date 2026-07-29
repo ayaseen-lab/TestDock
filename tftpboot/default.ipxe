@@ -1,0 +1,52 @@
+#!ipxe
+
+# iPXE Boot Menu - Supports PXE boot via built-in and USB Ethernet adapters
+
+isset ${next-server} || goto retry_dhcp
+goto start
+
+:retry_dhcp
+echo Configuring network...
+dhcp || goto dhcp_failed
+goto start
+
+:start
+menu PXE Boot Menu
+item --gap --             ------------------------- Windows ---------------------------------------
+item windows_installer    Windows 10/11 Installer (WinPE)
+item --gap --             ------------------------- Tools ------------------------------------------
+item shell                iPXE Shell
+item reboot               Reboot System
+item exit                 Exit iPXE
+
+choose --timeout 15000 --default windows_installer target && goto ${target}
+
+:windows_installer
+echo Booting Windows PE via wimboot (Supports both BIOS and UEFI)...
+kernel http://${next-server}/wimboot gui
+initrd -n bootmgr     http://${next-server}/winpe/bootmgr     bootmgr
+initrd -n BCD         http://${next-server}/winpe/BCD         BCD
+initrd -n boot.sdi    http://${next-server}/winpe/boot.sdi    boot.sdi
+initrd -n boot.wim    http://${next-server}/winpe/boot.wim    boot.wim
+boot || goto failed
+
+:shell
+shell
+goto start
+
+:reboot
+reboot
+
+:exit
+exit
+
+:failed
+echo Boot failed. Press any key to return to menu...
+prompt
+goto start
+
+:dhcp_failed
+echo DHCP failed. Ensure USB Ethernet adapter is connected and PXE server is running.
+echo Retrying in 5 seconds...
+sleep 5
+goto retry_dhcp

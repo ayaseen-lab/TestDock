@@ -1,0 +1,40 @@
+# Build artifacts
+LaptopDiag/build/
+**/build/
+**/bin/Release/
+**/bin/Debug/
+**/out/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+
+# vcpkg
+vcpkg_installed/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and local data
+*.log
+*.db
+
+# Large PXE / WinPE binaries (host locally, not in git)
+tftpboot/winpe/
+tftpboot/*.efi
+tftpboot/*.kpxe
+tftpboot/wimboot
+bin/*.exe
+bin/*.zip

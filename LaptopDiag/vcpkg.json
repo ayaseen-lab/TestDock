@@ -1,0 +1,11 @@
+{
+  "name": "laptopdiag",
+  "version": "1.0.0",
+  "description": "Laptop Diagnostic and Cloud Grading System",
+  "dependencies": [
+    "cpr",
+    "nlohmann-json",
+    "sqlite3"
+  ],
+  "builtin-baseline": "2024.01.12"
+}
